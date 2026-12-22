@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Atalhos</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6feb'/%3E%3Cpath d='M9 8h9a6 6 0 0 1 0 12h-4v4H9z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root { --fundo: #f4f5f7; --cartao: #fff; --texto: #1d2129; --suave: #5f6673; --linha: #dde1e7; --acento: #1f6feb; --ok: #1a7f37; --erro: #c62828; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fundo: #0f1115; --cartao: #181b21; --texto: #e6e8eb; --suave: #9aa1ab; --linha: #2a2f37; --acento: #4c8dff; --ok: #3fb950; --erro: #f85149; }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--fundo); color: var(--texto); }
+  main { max-width: 560px; margin: 0 auto; padding: 32px 16px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p.sub { margin: 0 0 24px; color: var(--suave); font-size: 14px; }
+  a.pc { display: block; text-decoration: none; color: inherit; background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; }
+  a.pc:hover, a.pc:focus-visible { border-color: var(--acento); outline: none; }
+  .topo { display: flex; align-items: center; gap: 10px; }
+  .nome { font-weight: 600; font-size: 18px; }
+  .papel { color: var(--suave); font-size: 14px; margin-top: 2px; }
+  .estado { margin-left: auto; font-size: 13px; color: var(--suave); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .ponto { width: 10px; height: 10px; border-radius: 50%; background: var(--linha); }
+  .on .ponto { background: var(--ok); } .on .estado { color: var(--ok); }
+  .off .ponto { background: var(--erro); } .off .estado { color: var(--erro); }
+  .verde .ponto { background: var(--ok); } .verde .estado { color: var(--ok); }
+  .amarelo .ponto { background: #d4a72c; } .amarelo .estado { color: #b08800; }
+  .vermelho .ponto { background: var(--erro); } .vermelho .estado { color: var(--erro); }
+  .desligado .ponto { background: var(--suave); } .desligado .estado { color: var(--suave); }
+  .cinzento .ponto { background: var(--suave); } .cinzento .estado { color: var(--suave); }
+  .neutro.off .ponto { background: var(--linha); } .neutro.off .estado { color: var(--suave); }
+  form { background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px; padding: 18px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  form input { font: inherit; font-size: 22px; letter-spacing: 4px; width: 14ch; padding: 6px 4px 6px 8px; border: 1px solid var(--linha); border-radius: 8px; background: var(--fundo); color: var(--texto); text-align: center; }
+  #refazer { text-align: center; margin: 14px 0 0; }
+  #refazer button { font: inherit; font-size: 14px; padding: 6px 14px; border: 1px solid var(--linha); border-radius: 8px; background: var(--cartao); color: var(--texto); cursor: pointer; }
+  form button { font: inherit; padding: 8px 18px; border: 0; border-radius: 8px; background: var(--acento); color: #fff; cursor: pointer; }
+  #erro, .erro { color: var(--erro); font-size: 14px; width: 100%; min-height: 1.5em; margin: 0; }
+  footer { color: var(--suave); font-size: 12px; margin-top: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="titulo">Atalhos</h1>
+  <form id="porta">
+    <label for="codigo">Código</label>
+    <input id="codigo" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="off" required autofocus>
+    <button>Abrir</button>
+    <p id="erro"></p>
+  </form>
+  <div id="lista" hidden></div>
+  <p id="refazer" hidden><button type="button" id="verificar">Verificar de novo</button></p>
+  <footer id="nota" hidden></footer>
+</main>
+<script>
+  // O conteúdo vai cifrado; o código dá a chave (PBKDF2 + AES-GCM), tudo neste browser.
+  const COFRE = {"sal": "rrm95DBaIFRaoA9Da7xdJA==", "iv": "xt9SSjmGHxaGxskG", "it": 5000000, "dados": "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"};
+  const de64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+
+  async function abrir(codigo) {
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(codigo), "PBKDF2", false, ["deriveKey"]);
+    const chave = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: de64(COFRE.sal), iterations: COFRE.it, hash: "SHA-256" },
+                                                base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    const t = await crypto.subtle.decrypt({ name: "AES-GCM", iv: de64(COFRE.iv) }, chave, de64(COFRE.dados));
+    return JSON.parse(new TextDecoder().decode(t));
+  }
+
+  function mostrar(c) {
+    const lista = document.getElementById("lista");
+    document.title = c.titulo;
+    document.getElementById("titulo").textContent = c.titulo;
+    document.getElementById("nota").textContent = c.nota;
+    const contadores = [];
+    for (const a of c.atalhos) {
+      const el = document.createElement("a");
+      el.className = "pc"; el.id = a.id; el.href = a.url;
+      const topo = document.createElement("div"); topo.className = "topo";
+      const nome = document.createElement("span"); nome.className = "nome"; nome.textContent = a.nome;
+      topo.append(nome);
+      if (a.estado || a.luz || a.conta) {
+        const e = document.createElement("span"); e.className = "estado";
+        e.innerHTML = '<span class="ponto"></span><span class="txt">a verificar…</span>';
+        topo.append(e);
+      }
+      const papel = document.createElement("div"); papel.className = "papel"; papel.textContent = a.papel;
+      el.append(topo, papel);
+      lista.append(el);
+      if (a.luz || a.conta) el.classList.add("neutro");
+      if (a.conta) contadores.push({ el, conta: a.conta });
+      if (a.estado) verificar(el, c.semImagem);
+      if (a.luz) luz(el, a.luz, contadores);
+    }
+    document.getElementById("porta").hidden = true;
+    lista.hidden = false;
+    document.getElementById("nota").hidden = false;
+    document.getElementById("refazer").hidden = false;
+  }
+
+  // Todas as verificações repetem sozinhas, quando o separador volta à frente e com o botão.
+  const VERIFICACOES = [];
+  function verificarTudo() { for (const f of VERIFICACOES) f(); }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) verificarTudo(); });
+
+  // Ligado se o ícone público do site carregar (pedido de imagem; sem sessão nem dados).
+  function verificar(el, semImagem) {
+    const uma = () => {
+      const img = new Image();
+      const marcar = (on) => {
+        el.classList.toggle("on", on); el.classList.toggle("off", !on);
+        el.querySelector(".txt").textContent = on ? "ligado" : "não confirmado";
+        el.title = on ? "" : semImagem;
+      };
+      const t = setTimeout(() => marcar(false), 8000);
+      img.onload = () => { clearTimeout(t); marcar(true); };
+      img.onerror = () => { clearTimeout(t); marcar(false); };
+      img.src = new URL("icon.svg", el.href).href + "?t=" + Date.now();
+    };
+    VERIFICACOES.push(uma);
+    uma();
+    setInterval(uma, 30000);
+  }
+
+  // Um número e uma cor; os nomes e os textos vêm do conteúdo cifrado.
+  function contar(el, conta, t) {
+    const cor = t && ["vermelho", "amarelo", "verde", "cinzento"].includes(t.cor) ? t.cor : null;
+    el.classList.remove("verde", "amarelo", "vermelho", "cinzento", "off");
+    el.classList.add(cor || "off");
+    el.querySelector(".txt").textContent = cor ? (t.n === 0 ? conta.vazio : t.n + conta.sufixo) : "não confirmado";
+  }
+
+  function luz(el, l, contadores) {
+    const url = new URL("estado", el.href).href;
+    const marcar = (cor) => {
+      el.classList.remove("verde", "amarelo", "vermelho", "desligado", "off");
+      el.classList.add(cor || "off");
+      el.querySelector(".txt").textContent = l.cores[cor] || "não confirmado";
+      el.title = cor ? "" : l.semResposta;
+    };
+    const ler = async () => {
+      try {
+        const r = await fetch(url, { cache: "no-store" });
+        const j = await r.json();
+        marcar(l.cores[j.cor] ? j.cor : null);
+        for (const c of contadores) contar(c.el, c.conta, j[c.conta.campo]);
+      } catch (e) { marcar(null); for (const c of contadores) contar(c.el, c.conta, null); }
+    };
+    VERIFICACOES.push(ler);
+    ler();
+    setInterval(ler, 20000);
+  }
+
+  document.getElementById("verificar").addEventListener("click", verificarTudo);
+
+  document.getElementById("porta").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const codigo = document.getElementById("codigo").value.trim();
+    const erro = document.getElementById("erro");
+    erro.textContent = "A abrir…";
+    let conteudo;
+    try {
+      conteudo = await abrir(codigo);
+    } catch (e) {
+      erro.textContent = "Código errado.";
+      document.getElementById("codigo").select();
+      return;
+    }
+    erro.textContent = "";
+    try { sessionStorage.setItem("codigo", codigo); } catch (e) { /* sem armazenamento */ }
+    mostrar(conteudo);
+  });
+
+  // no mesmo separador não volta a pedir
+  let guardado = null;
+  try { guardado = sessionStorage.getItem("codigo"); } catch (e) { /* sem armazenamento */ }
+  if (guardado) abrir(guardado).then(mostrar, () => {});
+</script>
+</body>
+</html>
